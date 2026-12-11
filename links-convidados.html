@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Links dos convidados</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { padding: 1.5rem; } main { max-width: 760px; margin: 0 auto; }
+    label { display: block; font-weight: 700; margin: 1.25rem 0 .4rem; }
+    input { width: 100%; padding: .7rem .9rem; font: inherit; border: 1.5px solid var(--vinho); border-radius: 12px; background: #fff; }
+    ul { list-style: none; padding: 0; } li { padding: .8rem 0; border-bottom: 1px solid rgba(140,29,63,.2); display: grid; gap: .4rem; }
+    .linha { display: flex; gap: .5rem; flex-wrap: wrap; } .linha .botao { padding: .4rem 1rem; font-size: .9rem; }
+    code { word-break: break-all; font-size: .8rem; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Links dos convidados</h1>
+  <p>Um link por grupo, com base na lista de <code>js/config.js</code>. O link abre o site já com o grupo identificado na confirmação. Quem está no mesmo grupo usa o mesmo link.</p>
+
+  <label for="base">Endereço do site (depois de publicar)</label>
+  <input id="base" value="https://SEU-SITE.com/index.html">
+
+  <p class="linha" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">
+    <button class="botao botao-claro" id="copiar-lista" type="button">Copiar lista para a planilha</button>
+  </p>
+  <p style="font-size:.9rem">O botão copia todos os nomes (e o grupo de cada um) para você colar na aba <strong>Convidados</strong> da planilha, na célula A1. Assim só esses nomes são aceitos.</p>
+
+  <p id="total"></p>
+  <ul id="saida"></ul>
+</main>
+<script src="js/config.js"></script>
+<script src="js/convidados.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+$("total").textContent = `${Convidados.pessoas.length} pessoas em ${Convidados.grupos.length} grupos.`;
+
+function montar() {
+  const saida = $("saida"); saida.innerHTML = "";
+  Convidados.grupos.forEach((g) => {
+    const url = `${$("base").value}?convidado=${encodeURIComponent(g.nomes[0])}`;
+    const li = document.createElement("li");
+    li.innerHTML = '<strong></strong><code></code><div class="linha"><button class="botao botao-claro" type="button">Copiar link</button></div>';
+    li.querySelector("strong").textContent = Convidados.juntar(g.nomes);
+    li.querySelector("code").textContent = url;
+    li.querySelector("button").addEventListener("click", async (e) => {
+      try { await navigator.clipboard.writeText(url); } catch {}
+      e.target.textContent = "Copiado!";
+    });
+    saida.appendChild(li);
+  });
+}
+$("base").addEventListener("input", montar);
+montar();
+
+$("copiar-lista").addEventListener("click", async (e) => {
+  const tsv = Convidados.pessoas.map((p) => `${p.nome}\t${p.grupo.nomes[0]}`).join("\n");
+  try { await navigator.clipboard.writeText(tsv); } catch {}
+  e.target.textContent = "Copiado!";
+});
+</script>
+</body>
+</html>

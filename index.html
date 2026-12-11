@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rafaela e Pablo · 03.04.2027</title>
+  <meta name="description" content="Nosso casamento, 03.04.2027. Um dia pequeno, com quem a gente mais ama.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a class="topo-marca" href="#inicio" aria-label="Início">R e P</a>
+    <nav class="topo-menu" aria-label="Seções">
+      <a href="#detalhes">Como vai ser</a>
+      <a href="#programacao">Programação</a>
+      <a href="#vestir">O que vestir</a>
+      <a href="#prepare">Prepare-se</a>
+      <a href="#presentes">Presentes</a>
+      <a class="topo-cta" href="#confirmar">Confirmar presença</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- INÍCIO -->
+    <section class="hero" id="inicio">
+      <img class="hero-monograma" src="img/monograma.png" width="603" height="675"
+           alt="Monograma P e R com flores coloridas e a data 03.04.2027">
+      <div class="hero-texto">
+        <p class="hero-ola" id="hero-ola" hidden></p>
+        <h1>Rafaela e Pablo</h1>
+        <p class="hero-sub">vão se casar e querem você por perto.</p>
+        <p class="hero-data">3 de abril de 2027</p>
+        <div class="hero-acoes">
+        </div>
+      </div>
+    </section>
+
+    <!-- FOTO DO CASAL (só aparece se existir img/foto-casal.jpg) -->
+    <section class="foto-casal" id="foto-casal" hidden>
+      <figure class="arco-foto"><img id="img-foto" alt="Rafaela e Pablo"></figure>
+    </section>
+
+    <!-- RESERVE A DATA -->
+    <section class="secao data-sec" id="data">
+      <img class="data-flor data-flor-a" src="img/buque.png" alt="">
+      <img class="data-flor data-flor-b" src="img/buque-inv.png" alt="">
+      <div class="miolo data-miolo">
+        <p class="mini">Reserve a data</p>
+        <h2 class="cal-titulo"><span id="cal-mes"></span> <small id="cal-ano"></small></h2>
+        <div class="cal" id="cal" role="img" aria-label="Calendário com a data do casamento destacada"></div>
+        <p class="cal-quando" id="cal-quando"></p>
+        <div class="caixas" id="caixas" aria-live="off">
+          <div><strong id="c-dias">0</strong><span>dias</span></div>
+          <div><strong id="c-horas">0</strong><span>horas</span></div>
+          <div><strong id="c-min">0</strong><span>min</span></div>
+          <div><strong id="c-seg">0</strong><span>seg</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO VAI SER -->
+    <section class="secao" id="detalhes">
+      <div class="miolo">
+        <h2>Como vai ser</h2>
+        <p class="intro">
+  Preparamos um dia simples e especial, do jeitinho que gostamos: um casamento intimista, com apenas 50 pessoas, muito churrasco e, principalmente, a presença de quem faz parte da nossa história.
+</p>
+
+<p class="intro">
+  A proposta é aproveitar o dia com tranquilidade, boa comida, conversas agradáveis e muitas risadas. Queremos que todos se sintam à vontade e aproveitem cada momento ao nosso lado!
+</p>
+        <ol class="trilha">
+          <li>
+            <img src="img/flor-vermelha.png" alt="" class="trilha-flor">
+            <h3>Cerimônia na igreja</h3>
+            <p class="trilha-quando">3 de abril de 2027, às <span data-ev="cerimonia.horario"></span></p>
+            <p><span data-ev="cerimonia.local"></span><br><span data-ev="cerimonia.endereco"></span></p>
+            <a class="link" data-mapa="cerimonia" href="#" target="_blank" rel="noopener">Abrir no mapa</a>
+          </li>
+          <li>
+            <img src="img/rosa-laranja.png" alt="" class="trilha-flor">
+            <h3>Almoço na chácara</h3>
+            <p class="trilha-quando">Logo depois da cerimônia, a partir das <span data-ev="recepcao.horario"></span> e com término às 21:30</p>
+            <p><span data-ev="recepcao.local"></span><br><span data-ev="recepcao.endereco"></span><br></p>
+            <a class="link" data-mapa="recepcao" href="#" target="_blank" rel="noopener">Abrir no mapa</a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- O QUE VESTIR -->
+    <section class="secao secao-rosa" id="vestir">
+      <div class="miolo vestir">
+        <div>
+          <p class="mini mini-escuro">Guia de estilo</p>
+          <h2>O que vestir</h2>
+          <p class="vestir-traje" id="vestir-traje"></p>
+          <p class="vestir-estilo" id="vestir-estilo"></p>
+          <p class="vestir-evite" id="vestir-evite"></p>
+          <p class="vestir-nota" id="vestir-nota"></p>
+        </div>
+        <figure class="vestir-imagem" id="vestir-imagem" hidden>
+          <img id="img-vestir" alt="Sugestões de looks para o casamento">
+        </figure>
+      </div>
+    </section>
+
+    <!-- PREPARE-SE -->
+    <section class="secao" id="prepare">
+      <div class="miolo">
+        <h2>Prepare-se</h2>
+        <p class="intro">Algumas dicas para você aproveitar o dia sem pressa.</p>
+        <ul class="dicas" id="lista-dicas"></ul>
+      </div>
+    </section>
+
+    <!-- CONFIRMAR PRESENÇA -->
+    <section class="secao secao-rosa" id="confirmar">
+      <div class="conf-painel">
+        <aside class="conf-lado">
+          <div>
+            <p class="mini">Responda até <span id="prazo"></span></p>
+            <h2>Confirme sua presença</h2>
+            <p>Só quem está na nossa lista consegue confirmar. Leva menos de um minuto.</p>
+          </div>
+          <ol class="conf-passos" id="passos" aria-hidden="true">
+            <li class="ativo" data-p="1"><span class="num">1</span> Seu nome</li>
+            <li data-p="2"><span class="num">2</span> Sua resposta</li>
+            <li data-p="3"><span class="num">3</span> Um recado</li>
+          </ol>
+          <img class="conf-flor" src="img/buque-inv.png" alt="">
+        </aside>
+
+        <div class="conf-corpo">
+          <form class="conf-form" id="form" novalidate>
+            <div id="campo-nome">
+              <label for="nome">Seu nome</label>
+              <input id="nome" type="text" list="sugestoes" autocomplete="off" placeholder="Comece a digitar">
+              <datalist id="sugestoes"></datalist>
+              <p class="conf-ajuda" id="nome-ajuda">Digite o seu nome para encontrar o seu grupo.</p>
+            </div>
+
+            <p class="conf-quem" id="quem" hidden>
+              Confirmando para <strong id="quem-nome"></strong> <span class="quem-lugares" id="quem-lugares"></span>
+              <button class="link-botao" id="trocar" type="button">Não sou eu</button>
+            </p>
+
+            <div id="passo2" hidden>
+              <fieldset class="conf-opcoes">
+                <legend>Você vai?</legend>
+                <label class="opcao"><input type="radio" name="vai" value="sim"><strong>Com alegria</strong><small>Vou estar lá</small></label>
+                <label class="opcao"><input type="radio" name="vai" value="nao"><strong>Não poderei</strong><small>Agradeço o carinho</small></label>
+              </fieldset>
+              <fieldset class="conf-grupo" id="bloco-grupo" hidden>
+                <legend>Quem mais do seu grupo vai?</legend>
+                <div id="chips-grupo"></div>
+                <p class="conf-ajuda">Desmarque quem não puder ir.</p>
+              </fieldset>
+                <datalist id="sugestoes-acomp"></datalist>
+                <p class="conf-ajuda" id="acomp-ajuda"></p>
+              </div>
+
+              <label for="recado">Um recado para nós (opcional)</label>
+              <textarea id="recado" rows="2" maxlength="500"></textarea>
+
+              <p class="conf-erro" id="erro" role="alert" hidden></p>
+              <button class="botao" id="enviar" type="submit">Enviar resposta</button>
+          </form>
+
+          <div class="conf-ok" id="ok" hidden aria-live="polite">
+            <span class="conf-selo"><img src="img/pr-creme.png" alt=""></span>
+            <h3 id="ok-titulo"></h3>
+            <p id="ok-texto"></p>
+            <p><button class="botao botao-claro" id="alterar" type="button">Alterar minha resposta</button></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRESENTES -->
+    <section class="secao" id="presentes">
+      <img class="canto canto-sup" src="img/buque.png" alt="">
+      <img class="canto canto-inf" src="img/buque-inv.png" alt="">
+      <div class="miolo">
+        <h2>Mimos para os noivos</h2>
+        <p class="intro">Nosso cantinho já está completo, então a lista é de mentirinha: escolha o mimo que mais combina com você e contribua por Pix ou cartão de crédito. Seu carinho já é presente suficiente, e tudo é opcional.</p>
+
+        <ul class="mimos" id="lista-mimos"></ul>
+
+        <form class="mimo-livre" id="form-livre">
+          <label for="valor-livre">Prefere outro valor?</label>
+          <div class="mimo-livre-campo">
+            <span aria-hidden="true">R$</span>
+            <input id="valor-livre" type="number" inputmode="decimal" min="1" step="0.01" placeholder="0,00" required>
+            <button class="botao" type="submit">Continuar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-flores" aria-hidden="true">
+      <img src="img/ramo-azul.png" alt="">
+      <img src="img/ramo-amarelo.png" alt="">
+      <img src="img/ramo-verde.png" alt="">
+      <img src="img/ramo-laranja.png" alt="">
+      <img src="img/ramo-rosa.png" alt="">
+    </div>
+    <p class="rodape-nome">Rafaela &amp; Pablo</p>
+    <p>03.04.2027</p>
+    <p class="rodape-nota">Obrigado por fazer parte do nosso dia.</p>
+  </footer>
+
+  <!-- JANELA DO PIX -->
+  <dialog class="pix" id="janela-pix" aria-labelledby="pix-titulo">
+    <form method="dialog" class="pix-fechar"><button aria-label="Fechar">×</button></form>
+    <h3 id="pix-titulo">Mimo</h3>
+    <p class="pix-valor" id="pix-valor"></p>
+
+    <div class="pix-qr" id="pix-qr"></div>
+
+    <p class="pix-rotulo">Pix copia e cola</p>
+    <textarea id="pix-codigo" readonly rows="3"></textarea>
+    <button class="botao" id="btn-copiar" type="button">Copiar código</button>
+
+    <div class="pix-cartao" id="pix-cartao" hidden>
+      <p class="pix-rotulo">Prefere pagar no cartão de crédito?</p>
+      <a class="botao botao-claro" id="btn-cartao" href="#" target="_blank" rel="noopener">Pagar com cartão de crédito</a>
+      <p class="pix-cartao-nota" id="pix-cartao-nota"></p>
+    </div>
+
+    <p class="pix-aviso" id="pix-aviso" hidden></p>
+
+    <div class="pix-nome">
+      <label for="seu-nome">Seu nome (para avisarmos que deu certo)</label>
+      <input id="seu-nome" type="text" autocomplete="name" placeholder="Como você se chama?">
+      <a class="botao botao-claro" id="btn-avisar" href="#" target="_blank" rel="noopener">Avisar no WhatsApp que enviei</a>
+    </div>
+  </dialog>
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/convidados.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/secoes.js"></script>
+  <script src="js/rsvp.js"></script>
+
+</body>
+</html>
